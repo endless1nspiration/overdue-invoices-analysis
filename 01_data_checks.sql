@@ -10,3 +10,9 @@ FROM dbo.invoices
 GROUP BY invoice_id
 HAVING COUNT(*) > 1;
 -- result: 6 invoice IDs appear twice.
+
+-- looking at the duplicate rows side by side
+SELECT *
+FROM dbo.invoices
+WHERE invoice_id IN ('INV00345', 'INV00690', 'INV01035', 'INV01380', 'INV01725', 'INV02070')
+ORDER BY invoice_id;
