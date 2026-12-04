@@ -16,3 +16,9 @@ SELECT *
 FROM dbo.invoices
 WHERE invoice_id IN ('INV00345', 'INV00690', 'INV01035', 'INV01380', 'INV01725', 'INV02070')
 ORDER BY invoice_id;
+
+-- checking for payments with no matching invoice
+SELECT p.*
+FROM dbo.payments p
+LEFT JOIN dbo.invoices i ON p.invoice_id = i.invoice_id
+WHERE i.invoice_id IS NULL;
