@@ -22,3 +22,10 @@ SELECT p.*
 FROM dbo.payments p
 LEFT JOIN dbo.invoices i ON p.invoice_id = i.invoice_id
 WHERE i.invoice_id IS NULL;
+
+-- checking for invoices paid more than their amount
+SELECT i.invoice_id, i.amount, SUM(p.amount_paid) AS total_paid
+FROM dbo.invoices i
+JOIN dbo.payments p ON i.invoice_id = p.invoice_id
+GROUP BY i.invoice_id, i.amount
+HAVING SUM(p.amount_paid) > i.amount;
