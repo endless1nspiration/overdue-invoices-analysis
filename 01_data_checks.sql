@@ -29,3 +29,9 @@ FROM dbo.invoices i
 JOIN dbo.payments p ON i.invoice_id = p.invoice_id
 GROUP BY i.invoice_id, i.amount
 HAVING SUM(p.amount_paid) > i.amount;
+
+-- also checking for paid invoices with no payments
+SELECT i.invoice_id, i.amount, i.status
+FROM dbo.invoices i
+LEFT JOIN dbo.payments p ON i.invoice_id = p.invoice_id
+WHERE i.status = 'Paid' AND p.payment_id IS NULL;
