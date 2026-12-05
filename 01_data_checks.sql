@@ -35,3 +35,17 @@ SELECT i.invoice_id, i.amount, i.status
 FROM dbo.invoices i
 LEFT JOIN dbo.payments p ON i.invoice_id = p.invoice_id
 WHERE i.status = 'Paid' AND p.payment_id IS NULL;
+
+-- checking for messy region names
+SELECT region, COUNT(*) AS customer_count
+FROM dbo.customers
+GROUP BY region
+ORDER BY region;
+
+-- checking for regions with wrong capitalization or extra spaces
+SELECT customer_id, region
+FROM dbo.customers
+WHERE region COLLATE Latin1_General_CS_AS NOT IN ('North', 'South', 'East', 'West')
+   OR DATALENGTH(region) <> DATALENGTH(LTRIM(RTRIM(region)));
+
+-- result: C007 and C033 have lowercase regions, GROUP BY hid them because SQL Server ignores case by default  
