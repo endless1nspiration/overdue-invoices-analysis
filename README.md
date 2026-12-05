@@ -4,4 +4,4 @@ An accounts receivable analysis that finds which customers are paying late, how 
 
 ## How it's set up
 
-The data lives in an Azure SQL Database (Basic tier) on Microsoft Azure, paid for with my Azure for Students credit. I write and run all queries in VS Code with the SQL Server (mssql) extension.
+The data lives in an Azure SQL Database on Microsoft Azure. I write and run all queries in VS Code with the SQL Server (mssql) extension.
