@@ -1,2 +1,2 @@
 # Tracking Late Customer Payments with SQL
-AR aging and collections follow-up analysis using SQL, Power BI and Power Automate (synthetic data)
+Finding which customers pay late and how much they still owe, using SQL. A Power BI dashboard and Power Automate reminder flow are in progress. All data is made-up sample data.
