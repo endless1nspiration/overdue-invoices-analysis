@@ -2,7 +2,7 @@
 
 An accounts receivable analysis that finds which customers are paying late, how much is overdue, and how long it has been outstanding. I cleaned the invoice and payment data in SQL (duplicates, missing due dates, orphan payments, overpayments) and calculated each invoice's outstanding balance. Then I grouped the unpaid invoices into aging buckets (Current, 1–30, 31–60, 61–90, 90+ days) and totaled them by customer. I built a two page Power BI dashboard so a manager can see where the money is stuck and who to call first. A Power Automate reminder flow is next. All data is synthetic sample data.
 
-![Power BI dashboard page 1](dashboard/dashboard-page1.png)
+![Dashboard front page](dashboard/dashboard%20front%20page.png)
 
 ## What I found
 
@@ -16,7 +16,7 @@ An accounts receivable analysis that finds which customers are paying late, how 
 
 Page 2 plots every customer by how much they owe and how late their oldest invoice is. The ones in the top right are the first calls to make.
 
-![Power BI dashboard page 2](dashboard/dashboard-page2.png)
+![Dashboard second page](dashboard/dashboard%20second%20page.png)
 
 ## Files
 
